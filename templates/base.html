@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Blog</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 20px;
+        }
+        .post {
+            border-bottom: 1px solid #ccc;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>My Blog Website</h1>
+
+    <div style="float:right;">
+    {% if user.is_authenticated %}
+        Welcome, {{ user.username }} |
+
+        <form action="{% url 'logout' %}" method="POST" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit" style="background:none;border:none;color:blue;cursor:pointer;">
+                Logout
+            </button>
+        </form>
+
+    {% else %}
+        <a href="{% url 'login' %}">Login</a> |
+        <a href="{% url 'signup' %}">Signup</a>
+    {% endif %}
+</div>
+    <hr>
+
+    {% block content %}
+    {% endblock %}
+
+</body>
+</html>
